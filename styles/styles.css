@@ -233,10 +233,10 @@ a {
 .main {
   margin: 0 auto;
   max-width: 1200px;
-  padding: 0 20px;
 }
 
 .main_scroll {
+  padding: 48px 20px;
   scroll-margin-top: 70px;
   /* Ajusta este valor según la altura de tu header */
 }
@@ -245,7 +245,6 @@ a {
     8. HERO SECTION
     =========================================== */
 .hero {
-  padding: 64px 0;
   text-align: center;
   background-color: var(--color-background-light);
 }
@@ -253,7 +252,6 @@ a {
 .hero_container {
   max-width: 800px;
   margin: 0 auto;
-  padding: 0 20px;
   border-radius: 0px 20px 20px 0;
 }
 
@@ -340,9 +338,6 @@ a {
     10. ABOUT SECTION
     =========================================== */
 
-.about {
-  padding: 48px 0;
-}
 
 .about_container {
   max-width: 800px;
@@ -356,15 +351,9 @@ a {
 }
 
 .about_information {
-  /* display: flex;
-  flex-direction: column-reverse;
-  align-items: center;
-  justify-content: center;
-  gap: 32px;*/
-
   display: grid;
   grid-template-columns: auto 1fr;
-  column-gap: 1.5rem;
+  column-gap: 1rem;
   align-items: center;
 }
 
@@ -378,6 +367,7 @@ a {
   grid-column: 1 / -1;
   /* por defecto, ocupan todo el ancho */
 }
+
 /* Primer párrafo: columna 2, fila 1 (al lado de la foto) */
 .about_information_text:first-child {
   grid-column: 2;
@@ -385,12 +375,10 @@ a {
 }
 
 .about_information_image {
-  /*  margin: 10px;
-  width: 100%;*/
   grid-column: 1;
   grid-row: 1;
-  margin: 0 0 16px;
   width: auto;
+  margin-bottom: 1rem;
 }
 
 .about_information_image img {
@@ -410,7 +398,6 @@ a {
     13. PROJECTS SECTION
     =========================================== */
 .projects {
-  padding: 64px 0;
   background-color: var(--color-background-light);
 }
 
@@ -435,7 +422,6 @@ a {
 }
 
 .projects_grid {
-  padding: 0 20px;
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
   gap: 32px;
@@ -546,9 +532,6 @@ a {
 /* ===========================================
     15. SKILLS SECTION
     =========================================== */
-.skills {
-  padding: 64px 0;
-}
 
 .skills_container {
   max-width: 1000px;
@@ -572,7 +555,6 @@ a {
 
 .skills_category {
   color: var(--color-text);
-  padding: 0 48px;
 }
 
 .skills_subtitle {
@@ -581,10 +563,15 @@ a {
 
 .skills_list {
   margin-bottom: 48px;
-  display: grid;
-  /* Columnas flexibles: mínimo 120px, se reparten el espacio disponible */
-  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  display: flex;
   gap: 16px;
+
+  flex-direction: row;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+
+  scrollbar-color: var(--color-primary) var(--color-background-light);
 }
 
 .skill {
@@ -593,8 +580,9 @@ a {
   border-radius: 12px;
   box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.5);
 
-  aspect-ratio: 2 / 1;
+  aspect-ratio: 1 / 1;
   width: 100%;
+  min-width: 120px;
 
   /* Centrar el contenido vertical y horizontalmente */
   display: flex;
@@ -822,36 +810,76 @@ a {
     display: none;
   }
 
+  /* ===========================================
+    7. MAIN CONTENT
+    =========================================== */
+  .main {
+    padding: 0 20px;
+  }
+
+  .main_scroll {
+    padding: 48px 0;
+  }
 
   /* ===========================================
     10. ABOUT SECTION
     =========================================== */
-.about_information_texts {
-  display: block;
-}
-
   .about_information {
-    display: flex;
-    flex-direction: row;
-    justify-content: space-between;
+    display: flow-root;
+  }
+
+  .about_information_image {
+    float: right;
+    margin-left: 1.5rem;
   }
 
   .about_information_image img {
-    width: 18rem;
+
+    width: 15rem;
     height: auto;
-    aspect-ratio: auto;
     border-radius: 10px;
 
   }
 
-  .skill {
-    aspect-ratio: 1/1;
+  /* ===========================================
+    13. PROJECTS SECTION
+    =========================================== */
 
+  .projects_grid {
+    margin: auto;
+    padding: 0 20px;
+    max-width: 1000px;
+  }
+
+  /* ===========================================
+    15. SKILLS SECTION
+    =========================================== */
+  .skills_category {
+    margin: auto;
+    max-width: 1000px;
   }
 }
 
 /*laptop */
-@media (min-width: 1024px) {}
+@media (min-width: 1024px) {
+
+  /* ===========================================
+    10. ABOUT SECTION
+    =========================================== */
+  .about_information {
+    flex-direction: row-reverse;
+    justify-content: space-between;
+  }
+
+  .about_information_texts {
+    display: block;
+  }
+
+  .about_information_image img {
+    width: 18rem;
+    aspect-ratio: auto;
+  }
+}
 
 /*Pantallas grandes */
 @media (min-width: 1200px) {}
